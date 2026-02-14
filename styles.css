@@ -1,0 +1,1312 @@
+/* ===================================
+   RESET & BASE STYLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary-pink: #ff4757;
+    --light-pink: #ffb8c0;
+    --pastel-pink: #fecfef;
+    --deep-pink: #ff9a9e;
+    --purple-light: #a29bfe;
+    --purple-deep: #6c5ce7;
+    --white: #ffffff;
+    --shadow: rgba(255, 71, 87, 0.3);
+
+    /* Dark Theme for Gift Screen */
+    --bg-dark: #000000;
+    --fg-dark: #f8e8ec;
+    --accent: #ff4d6d;
+    --accent-light: #ff8fa3;
+    --muted: #9d8a8e;
+
+    /* Typography */
+    --font-title: 'Dancing Script', cursive;
+    --font-body: 'Quicksand', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50%;
+}
+
+/* iPhone X and similar devices optimization */
+@media only screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) {
+    :root {
+        --spacing-xs: 0.4rem;
+        --spacing-sm: 0.8rem;
+        --spacing-md: 1.2rem;
+        --spacing-lg: 1.6rem;
+        --spacing-xl: 2.4rem;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Safe area insets for iPhone X */
+    .screen {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+
+    /* Adjust keypad for iPhone X */
+    .keypad-card {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+
+    .keypad-title {
+        font-size: 1.8rem;
+    }
+
+    .keypad-grid {
+        gap: 0.5rem;
+    }
+
+    .key-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.2rem;
+    }
+
+    /* Adjust album for iPhone X */
+    .book-wrapper {
+        max-width: 95%;
+        max-height: 85vh;
+    }
+
+    .album-title {
+        font-size: 1.6rem;
+    }
+
+    .message-text {
+        font-size: 0.9rem;
+    }
+
+    /* Adjust gift screen for iPhone X */
+    .love-message {
+        font-size: 1.2rem;
+    }
+
+    /* Responsive adjustments for 3D heart */
+    #giftScreen {
+        min-height: 100vh;
+    }
+
+    .love-messages {
+        bottom: 60px;
+        /* Adjust for smaller screens */
+    }
+
+    .sound-toggle {
+        top: env(safe-area-inset-top, 24px);
+        right: env(safe-area-inset-right, 24px);
+    }
+
+    /* Adjust love letter for iPhone X */
+    .love-letter-container {
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Additional responsive adjustments for smaller screens */
+@media only screen and (max-width: 414px) {
+    .keypad-card {
+        max-width: 95%;
+        padding: 1.5rem;
+    }
+
+    .keypad-title {
+        font-size: 1.6rem;
+    }
+
+    .keypad-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .book-wrapper {
+        max-width: 98%;
+        max-height: 90vh;
+    }
+
+    .album-title {
+        font-size: 1.4rem;
+    }
+
+    .message-text {
+        font-size: 0.85rem;
+    }
+
+    .love-message {
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+    }
+
+    /* Better heart positioning for mobile */
+    #giftScreen {
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .love-messages {
+        bottom: 50px;
+        /* Higher position on mobile */
+        max-width: 90%;
+    }
+
+    /* Adjust love letter for smaller screens */
+    .love-letter-container {
+        bottom: 15px;
+        width: 95%;
+    }
+}
+
+body {
+    font-family: var(--font-body);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background-color: transparent;
+}
+
+/* ===================================
+   SCREEN MANAGEMENT
+   =================================== */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* ===================================
+   SCREEN 1: KEYPAD LOCK
+   =================================== */
+#keypadScreen {
+    background: linear-gradient(135deg, var(--purple-light) 0%, var(--deep-pink) 50%, var(--pastel-pink) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-hearts-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.keypad-container {
+    position: relative;
+    z-index: 2;
+}
+
+.keypad-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: 0 8px 32px var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 400px;
+    width: 90vw;
+    animation: fadeInScale 0.8s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.keypad-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.keypad-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.password-display {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.dot.filled {
+    background: var(--primary-pink);
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 10px var(--primary-pink);
+    transform: scale(1.1);
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.key-btn {
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-body);
+    /* Ensure buttons are clickable */
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.key-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.key-btn:active {
+    background: var(--primary-pink);
+    transform: scale(0.95);
+}
+
+.hint-text {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-10px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+/* ===================================
+   SCREEN 2: ALBUM BOOK
+   =================================== */
+#albumScreen {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #ff7675 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    min-height: 100vh;
+}
+
+.album-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+
+.album-container {
+    position: relative;
+    z-index: 2;
+    width: 90vw;
+    /* Use viewport width */
+    max-width: 90vw;
+    height: 80vh;
+    /* Use viewport height */
+    max-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1500px;
+    animation: bookOpen 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes bookOpen {
+    from {
+        opacity: 0;
+        transform: rotateY(-20deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+.book-page {
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-page:hover {
+    transform: translateY(-5px);
+}
+
+.right-page {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.2),
+        inset 0 0 20px rgba(255, 107, 107, 0.05);
+    width: 100%;
+    height: 100%;
+}
+
+/* Hide left page */
+.left-page {
+    display: none;
+}
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mobile responsive for album */
+@media only screen and (max-width: 768px) {
+    .album-container {
+        width: 95vw;
+        height: 85vh;
+    }
+
+    .book-wrapper {
+        transform: rotateX(5deg);
+    }
+
+    .book-page {
+        padding: var(--spacing-md);
+    }
+
+    .right-page {
+        border-radius: var(--radius-md);
+    }
+
+    .scratch-container {
+        width: 95%;
+        height: 65%;
+        max-height: 400px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .album-container {
+        width: 98vw;
+        height: 90vh;
+    }
+
+    .book-wrapper {
+        transform: rotateX(0deg);
+    }
+
+    .book-page {
+        padding: var(--spacing-sm);
+    }
+
+    .right-page {
+        border-radius: var(--radius-sm);
+    }
+
+    .scratch-container {
+        width: 98%;
+        height: 60%;
+        max-height: 350px;
+    }
+}
+
+.album-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--primary-pink);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.message-text {
+    flex: 1;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+.message-text p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.signature {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--primary-pink);
+    text-align: right;
+    margin-top: var(--spacing-md);
+}
+
+.open-gift-btn {
+    background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    cursor: pointer;
+    margin-top: var(--spacing-lg);
+    box-shadow: 0 5px 20px var(--shadow);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 20px var(--shadow);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px var(--shadow);
+    }
+}
+
+.open-gift-btn:hover {
+    transform: scale(1.08);
+}
+
+.open-gift-btn:active {
+    transform: scale(0.98);
+}
+
+.open-gift-btn.hidden {
+    display: none;
+}
+
+/* Scratch Card Styles */
+.scratch-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    color: var(--primary-pink);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.scratch-container {
+    position: relative;
+    width: 90%;
+    height: 70%;
+    /* Use percentage of parent height */
+    max-height: 500px;
+    /* But limit maximum height */
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+#scratchCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.scratch-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--pastel-pink), var(--light-pink));
+    padding: var(--spacing-md);
+}
+
+.scratch-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.photo-caption {
+    margin-top: var(--spacing-md);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--primary-pink);
+    text-align: center;
+}
+
+.scratch-hint {
+    text-align: center;
+    margin-top: var(--spacing-md);
+    color: #666;
+    font-style: italic;
+}
+
+/* Mobile responsive for scratch container */
+@media only screen and (max-width: 768px) {
+    .scratch-container {
+        height: 380px;
+    }
+
+    .scratch-image img {
+        max-width: 95%;
+        max-height: 90%;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .scratch-container {
+        height: 320px;
+    }
+
+    .scratch-image img {
+        max-width: 98%;
+        max-height: 95%;
+    }
+
+    .scratch-title {
+        font-size: 1.5rem;
+    }
+
+    .photo-caption {
+        font-size: 1rem;
+    }
+}
+
+/* ===================================
+   SCREEN 3: 3D HEART EXPERIENCE (NEW)
+   =================================== */
+#giftScreen {
+    position: relative;
+    background-color: transparent;
+}
+
+/* Canvas Container */
+#canvas-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+#canvas-container canvas {
+    display: block;
+}
+
+/* New UI Overlay */
+.ui-overlay {
+    position: fixed;
+    bottom: 5px;
+    /* Moved even lower to not cover text rings and heart */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.ui-overlay.visible {
+    opacity: 1;
+}
+
+.title {
+    font-family: var(--font-title);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    /* Even smaller title */
+    color: var(--fg-dark);
+    text-shadow: 0 0 30px rgba(255, 77, 109, 0.5);
+    margin-bottom: 5px;
+    /* Further reduced margin */
+    animation: fadeInUp 1.5s ease forwards 1s;
+}
+
+.subtitle {
+    font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+    /* Even smaller subtitle */
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeInUp 1.5s ease forwards 1.5s;
+}
+
+/* Valentine Message Display */
+.valentine-message-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+    z-index: 100;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.9), rgba(255, 107, 107, 0.8));
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+    animation: fadeInUp 1.5s ease forwards;
+}
+
+.valentine-message-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.valentine-message-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.valentine-message-container::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+}
+
+.valentine-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.valentine-header h2 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+.valentine-content {
+    font-family: var(--font-body);
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.valentine-content p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+.love-signature {
+    text-align: right;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Wishes Display (Legacy - kept for compatibility) */
+.wishes-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.wish-item {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateX(-100px);
+    white-space: nowrap;
+    background: linear-gradient(90deg, rgba(255, 107, 107, 0.8), rgba(255, 107, 107, 0.4));
+    padding: 10px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+
+.letter-closing {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: #333;
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Typing cursor effect */
+.typing-text::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: var(--primary-pink);
+    font-weight: bold;
+}
+
+.typing-text.typing-complete::after {
+    display: none;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.letter-signature {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 2px solid rgba(255, 107, 107, 0.2);
+}
+
+.heart-icon {
+    font-size: 2rem;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive love letter for mobile */
+@media only screen and (max-width: 768px) {
+    .love-letter-container {
+        bottom: 20px;
+        width: 95%;
+    }
+
+    .love-letter {
+        max-width: 100%;
+        padding: var(--spacing-md);
+        max-height: 35vh;
+    }
+
+    .letter-title {
+        font-size: 1.5rem;
+    }
+    
+    .valentine-message-container {
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+        max-width: 350px;
+        padding: 15px;
+        max-height: 250px;
+    }
+    
+    .valentine-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .valentine-content p {
+        font-size: 0.95rem;
+    }
+    
+    .love-signature {
+        font-size: 1.1rem;
+    }
+
+    .letter-greeting,
+    .letter-closing {
+        font-size: 1rem;
+    }
+
+    .letter-body {
+        font-size: 0.9rem;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .love-letter {
+        max-width: 300px;
+        padding: var(--spacing-sm);
+    }
+
+    .letter-title {
+        font-size: 1.3rem;
+    }
+
+    .letter-greeting,
+    .letter-closing {
+        font-size: 0.9rem;
+    }
+
+    .letter-body {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .heart-icon {
+        font-size: 1.5rem;
+    }
+    
+    .valentine-message-container {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        max-width: 300px;
+        padding: 12px;
+        max-height: 200px;
+    }
+    
+    .valentine-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .valentine-content p {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+    
+    .love-signature {
+        font-size: 1rem;
+    }
+}
+
+@media only screen and (max-width: 360px) {
+    .love-letter {
+        max-width: 280px;
+        padding: var(--spacing-sm);
+        bottom: 10px;
+    }
+
+    .letter-title {
+        font-size: 1.2rem;
+    }
+    
+    .valentine-message-container {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        max-width: 280px;
+        padding: 10px;
+        max-height: 180px;
+    }
+    
+    .valentine-header h2 {
+        font-size: 1.1rem;
+    }
+    
+    .valentine-content p {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+    
+    .love-signature {
+        font-size: 0.95rem;
+    }
+
+    .letter-body {
+        font-size: 0.8rem;
+    }
+
+    .heart-icon {
+        font-size: 1.3rem;
+    }
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Floating Small Hearts */
+.floating-heart {
+    position: fixed;
+    font-size: 14px;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 0;
+    animation: floatHeart 4s ease-out forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(var(--mid-x), var(--mid-y)) scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(var(--end-x), var(--end-y)) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--end-x), var(--end-y)) scale(0.5);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* New Sound Toggle (SVG) */
+.sound-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: var(--fg-dark);
+}
+
+.sound-toggle:hover {
+    background: rgba(255, 77, 109, 0.2);
+    border-color: rgba(255, 77, 109, 0.4);
+}
+
+.sound-toggle svg {
+    width: 24px;
+    height: 24px;
+    color: inherit;
+}
+
+/* For previous screens to display correctly, override text color of toggle if needed */
+#keypadScreen.active~.sound-toggle,
+#albumScreen.active~.sound-toggle {
+    color: #333;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Gradient Particles Background for Keypad - REMOVED */
+
+/* Floating Hearts Background for Keypad (preserved) */
+.floating-heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Loading Screen (if needed internal div) */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+    .book-wrapper {
+        flex-direction: column;
+    }
+
+    .book-page {
+        min-height: 400px;
+    }
+
+    .keypad-title {
+        font-size: 2rem;
+    }
+
+    .album-title {
+        font-size: 2rem;
+    }
+    
+    /* Love Letter Styles */
+    .love-letter {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: var(--spacing-lg);
+    }
+    
+    .letter-content {
+        background: linear-gradient(135deg, #fff5f8, #ffe0e6);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .letter-content::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .heart-icon {
+        font-size: 3rem;
+        margin-bottom: var(--spacing-md);
+        animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    
+    .letter-text {
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: var(--deep-pink);
+        text-align: left;
+        white-space: pre-wrap;
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: var(--spacing-sm);
+        scrollbar-width: thin;
+        scrollbar-color: var(--light-pink) transparent;
+    }
+    
+    .letter-text::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .letter-text::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    .letter-text::-webkit-scrollbar-thumb {
+        background-color: var(--light-pink);
+        border-radius: 3px;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+            transform: translate(-20px, -20px) rotate(5deg);
+        }
+    }
+    
+    @keyframes heartbeat {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .keypad-card {
+        padding: var(--spacing-lg);
+    }
+
+    .keypad-title {
+        font-size: 1.5rem;
+    }
+
+    .book-page {
+        padding: var(--spacing-lg);
+        min-height: 350px;
+    }
+}

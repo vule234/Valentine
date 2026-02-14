@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine Gift 2026 💝</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="mp3/videoplayback (mp3cut.net).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Screen 1: Keypad Lock -->
+    <div id="keypadScreen" class="screen active">
+        <div class="floating-hearts-bg"></div>
+        <div class="keypad-container">
+            <div class="keypad-card">
+                <h1 class="keypad-title">💝 Valentine's Gift 💝</h1>
+                <p class="keypad-subtitle">Enter the password to unlock your surprise</p>
+
+                <div class="password-display">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+
+                <div class="keypad-grid">
+                    <button class="key-btn" data-key="1">1</button>
+                    <button class="key-btn" data-key="2">2</button>
+                    <button class="key-btn" data-key="3">3</button>
+                    <button class="key-btn" data-key="4">4</button>
+                    <button class="key-btn" data-key="5">5</button>
+                    <button class="key-btn" data-key="6">6</button>
+                    <button class="key-btn" data-key="7">7</button>
+                    <button class="key-btn" data-key="8">8</button>
+                    <button class="key-btn" data-key="9">9</button>
+                    <button class="key-btn key-clear" data-key="clear">⌫</button>
+                    <button class="key-btn" data-key="0">0</button>
+                    <button class="key-btn key-enter" data-key="enter">✓</button>
+                </div>
+
+                <p class="hint-text">Gợi ý : Ngày kỉ niệm iu nhaooo 😉</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Album Book -->
+    <div id="albumScreen" class="screen">
+        <div class="album-background"></div>
+        <div class="album-container">
+            <div class="book-wrapper">
+                <!-- Right Page: Scratch Card Only -->
+                <div class="book-page right-page">
+                    <div class="page-content">
+                        <h3 class="scratch-title">Scratch to Reveal Our Memory 💝</h3>
+                        <div class="scratch-container">
+                            <canvas id="scratchCanvas"></canvas>
+                            <div class="scratch-image">
+                                <img src="IMG_2391.JPG" alt="Our Memory" id="memoryPhoto">
+                            </div>
+                        </div>
+                        <p class="scratch-hint"> Lấy ngón tay cào cho chị!!!</p>
+                        
+                        <button id="openGiftBtn" class="open-gift-btn hidden">
+                            Mở Quà Đặc Biệt 
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: 3D Heart Experience -->
+    <div id="giftScreen" class="screen">
+        <!-- New 3D Experience UI -->
+        <div id="canvas-container"></div>
+
+        <!-- Sound Toggle -->
+        <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+            <svg id="soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="display: none;">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+
+        <!-- UI Overlay -->
+        
+        <!-- Valentine Message Display -->
+        <div class="valentine-message-container" id="valentineMessageContainer">
+            <div class="valentine-header">
+                <h2>Hôm nay 14/02/2026 ngày lễ Valentine</h2>
+            </div>
+            <div class="valentine-content">
+                <p>"Chúc cho cô gái nhỏ của anh luôn xinh đẹp vui vẻ và hạnh phúc em nhé</p>
+                <p>Mong rằng em sẽ luôn nở nụ cười xinh trên môi, gác bỏ mọi ưu phiền và lun biết yêu bản thân nhiều hơn. Mong cho mọi điều tốt đẹp nhất sẽ đến với em và tình yêu đôi ta.</p>
+                <p>Chúc cho tình yêu của chúng ta sẽ mãi mãi bền lâu.."</p>
+                <p class="love-signature">"Yêu ToLinhhh nhiều lắm."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Map for Modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Main App Module -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
